@@ -33,3 +33,10 @@ Memoising a function is easy until you need to bound the memory it uses. An unbo
 ## The awkward edge
 
 The default key function sorts keyword arguments by name, so `f(a=1, b=2)` and `f(b=2, a=1)` hit the same cache entry. If your function distinguishes keyword order (which is unusual but possible with `**kwargs`), supply a custom key function. Also note that the key function must return a hashable value; passing an unhashable value raises `TypeError` from the underlying dictionary.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
